@@ -13,9 +13,9 @@ from scipy.spatial.distance import pdist
 # PARAMETERS
 # =============================================================================
 
-dmr_file = "/home/es2134/5-base-analysis/methylation/run2/results/DMRs_all.csv"
-data_dir = "/home/es2134/5-base-analysis/methylation/run2/methylation_autosomes"
-out_dir  = "/home/es2134/5-base-analysis/methylation/run2/results/plots"
+dmr_file = "/path/to/dss/results/DMRs_all.csv"
+data_dir = "/path/to/methylation_autosomes"
+out_dir  = "/path/to/methylation/plots"
 top_n    = 20
 z_sat    = 3.0
 
@@ -23,16 +23,16 @@ os.makedirs(out_dir, exist_ok=True)
 
 # Sample5_case (ACED-CAM-0206) excluded as outlier
 samples = {
-    "Sample1_case":  "ACED-CAM-0026a.methylation.txt",
-    "Sample4_case":  "ACED-CAM-014a.methylation.txt",
-    "Sample7_case":  "ACED-CAM-0236.methylation.txt",
-    "Sample8_case":  "ACED-CAM-028a.methylation.txt",
-    "Sample9_case":  "ACED-CAM-029a.methylation.txt",
-    "Sample2_cont":  "ACED-CAM-0033a.methylation.txt",
-    "Sample6_cont":  "ACED-CAM-021a.methylation.txt",
-    "Sample10_cont": "ACED-CAM-030a.methylation.txt",
-    "Sample11_cont": "ACED-CAM-032a.methylation.txt"
-#    "Sample5_case": "ACED-CAM-0206.methylation.txt",
+    "Sample1_case":  "sample1.methylation.txt",
+    "Sample4_case":  "sample4.methylation.txt",
+    "Sample7_case":  "sample7.methylation.txt",
+    "Sample8_case":  "sample8.methylation.txtt",
+    "Sample9_case":  "sample9.methylation.txt",
+    "Sample2_cont":  "sample2.methylation.txt",
+    "Sample6_cont":  "sample6.methylation.txt",
+    "Sample10_cont": "sample10.methylation.txt",
+    "Sample11_cont": "sample11.methylation.txt"
+#    "Sample5_case": "sample5.methylation.txt",
 }
 
 control_samples = ["Sample2_cont", "Sample6_cont", "Sample10_cont", "Sample11_cont"]
