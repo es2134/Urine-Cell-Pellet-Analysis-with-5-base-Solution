@@ -24,15 +24,13 @@ DMR_PCT_SIG    <- 0.5   # fraction of CpGs that must be significant
 # PATHS
 # =============================================================================
 
-data_dir <- "/home/es2134/5-base-analysis/methylation/run2/methylation_autosomes"
-out_dir  <- "/home/es2134/5-base-analysis/methylation/run2/results"
+data_dir <- "/path/to/methylation_autosomes"
+out_dir  <- "/path/to/methylation/dss_results"
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
 # =============================================================================
 # LOAD SAMPLES
 # =============================================================================
-
-message("Loading samples...")
 
 load_sample <- function(file, min_cov_sample) {
   message("  Loading: ", basename(file))
@@ -43,20 +41,18 @@ load_sample <- function(file, min_cov_sample) {
 }
 
 # Controls
-sample2_cont  <- load_sample(file.path(data_dir, "ACED-CAM-0033a.methylation.txt"), MIN_COV_SAMPLE)
-sample6_cont  <- load_sample(file.path(data_dir, "ACED-CAM-021a.methylation.txt"),  MIN_COV_SAMPLE)
-sample10_cont <- load_sample(file.path(data_dir, "ACED-CAM-030a.methylation.txt"),  MIN_COV_SAMPLE)
-sample11_cont <- load_sample(file.path(data_dir, "ACED-CAM-032a.methylation.txt"),  MIN_COV_SAMPLE)
+sample2_cont  <- load_sample(file.path(data_dir, "sample2_cont.methylation.txt"), MIN_COV_SAMPLE)
+sample6_cont  <- load_sample(file.path(data_dir, "sample6_cont.methylation.txt"),  MIN_COV_SAMPLE)
+sample10_cont <- load_sample(file.path(data_dir, "sample10_cont.methylation.txt"),  MIN_COV_SAMPLE)
+sample11_cont <- load_sample(file.path(data_dir, "sample11_cont.methylation.txt"),  MIN_COV_SAMPLE)
 
 # Cases
-sample1_case <- load_sample(file.path(data_dir, "ACED-CAM-0026a.methylation.txt"), MIN_COV_SAMPLE)
-sample4_case <- load_sample(file.path(data_dir, "ACED-CAM-014a.methylation.txt"),  MIN_COV_SAMPLE)
-sample5_case <- load_sample(file.path(data_dir, "ACED-CAM-0206.methylation.txt"),  MIN_COV_SAMPLE)
-sample7_case <- load_sample(file.path(data_dir, "ACED-CAM-0236.methylation.txt"),  MIN_COV_SAMPLE)
-sample8_case <- load_sample(file.path(data_dir, "ACED-CAM-028a.methylation.txt"),  MIN_COV_SAMPLE)
-sample9_case <- load_sample(file.path(data_dir, "ACED-CAM-029a.methylation.txt"),  MIN_COV_SAMPLE)
-
-message("All samples loaded")
+sample1_case <- load_sample(file.path(data_dir, "sample1_case.methylation.txt"), MIN_COV_SAMPLE)
+sample4_case <- load_sample(file.path(data_dir, "sample4_case.methylation.txt"),  MIN_COV_SAMPLE)
+sample5_case <- load_sample(file.path(data_dir, "sample5_case.methylation.txt"),  MIN_COV_SAMPLE)
+sample7_case <- load_sample(file.path(data_dir, "sample7_case.methylation.txt"),  MIN_COV_SAMPLE)
+sample8_case <- load_sample(file.path(data_dir, "sample8_case.methylation.txt"),  MIN_COV_SAMPLE)
+sample9_case <- load_sample(file.path(data_dir, "sample9_case.methylation.txt"),  MIN_COV_SAMPLE)
 
 # =============================================================================
 # CREATE BSSEQ OBJECT
@@ -73,14 +69,11 @@ BSobj <- makeBSseqData(
     "Sample7_case", "Sample8_case", "Sample9_case")
 )
 
-message("BSseq object created")
 BSobj
 
 # =============================================================================
 # FILTER: MIN COVERAGE ACROSS ALL SAMPLES
 # =============================================================================
-
-message("Filtering sites with coverage < ", MIN_COV_ALL, "x in any sample...")
 
 cov_matrix <- getCoverage(BSobj)
 keep       <- rowSums(cov_matrix >= MIN_COV_ALL) == ncol(cov_matrix)
@@ -89,13 +82,10 @@ BSobj      <- BSobj[keep, ]
 message("  Sites after filter: ", format(nrow(BSobj), big.mark = ","))
 
 saveRDS(BSobj, file.path(out_dir, "BSobj_filtered.rds"))
-message("BSobj saved!")
 
 # =============================================================================
 # SMOOTHING
 # =============================================================================
-
-message("Running BSmooth...")
 
 BSobj_smooth <- BSmooth(
   BSobj,
@@ -109,8 +99,6 @@ message("Smoothed BSobj saved")
 # =============================================================================
 # DML TEST
 # =============================================================================
-
-message("Running DMLtest...")
 
 dmlTest <- DMLtest(
   BSobj_smooth,
@@ -129,8 +117,6 @@ message("dmlTest saved")
 # CALL DMLs
 # =============================================================================
 
-message("Calling DMLs...")
-
 dmls <- callDML(
   dmlTest,
   delta       = DELTA,
@@ -147,8 +133,6 @@ message("DMLs saved")
 # =============================================================================
 # CALL DMRs
 # =============================================================================
-
-message("Calling DMRs...")
 
 dmrs <- callDMR(
   dmlTest,
@@ -187,8 +171,6 @@ message("DMRs and BED file saved")
 # =============================================================================
 # VISUALISE TOP 20 DMRs
 # =============================================================================
-
-message("Plotting top 20 DMRs...")
 
 plot_dir <- file.path(out_dir, "DMR_plots")
 dir.create(plot_dir, showWarnings = FALSE)
