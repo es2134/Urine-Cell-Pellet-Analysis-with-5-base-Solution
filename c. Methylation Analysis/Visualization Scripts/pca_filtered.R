@@ -15,8 +15,8 @@ register(SerialParam())
 # PATHS
 # =============================================================================
 
-data_dir <- "/home/es2134/5-base-analysis/methylation/run2/methylation_autosomes"
-out_dir  <- "/home/es2134/5-base-analysis/methylation/run2/results"
+data_dir <- "/path/to/methylation_autosomes"
+out_dir  <- "/path/to/pca/output"
 
 # =============================================================================
 # STEP 1: Load DMRs
@@ -33,16 +33,16 @@ message("  DMRs: ", nrow(dmrs))
 # =============================================================================
 
 samples <- c(
-  Sample2_cont  = "ACED-CAM-0033a.methylation.txt",
-  Sample6_cont  = "ACED-CAM-021a.methylation.txt",
-  Sample10_cont = "ACED-CAM-030a.methylation.txt",
-  Sample11_cont = "ACED-CAM-032a.methylation.txt",
-  Sample1_case  = "ACED-CAM-0026a.methylation.txt",
-  Sample4_case  = "ACED-CAM-014a.methylation.txt",
-  Sample7_case  = "ACED-CAM-0236.methylation.txt",
-  Sample8_case  = "ACED-CAM-028a.methylation.txt",
-  Sample9_case  = "ACED-CAM-029a.methylation.txt",
-  Sample5_case = "ACED-CAM-0206.methylation.txt"
+  Sample2_cont  = "sample2_cont.methylation.txt",
+  Sample6_cont  = "sample6_cont.methylation.txt",
+  Sample10_cont = "sample10_cont.methylation.txt",
+  Sample11_cont = "sample11_cont.methylation.txt",
+  Sample1_case  = "sample1_case.methylation.txt",
+  Sample4_case  = "sample4_case.methylation.txt",
+  Sample7_case  = "sample7_case.methylation.txt",
+  Sample8_case  = "sample8_case.methylation.txt",
+  Sample9_case  = "sample9_case.methylation.txt",
+  Sample5_case = "sample5_case.methylation.txt"
 )
 
 control_samples <- c("Sample2_cont", "Sample6_cont",
