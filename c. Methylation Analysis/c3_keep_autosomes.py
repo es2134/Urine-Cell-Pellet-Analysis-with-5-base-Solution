@@ -1,7 +1,7 @@
 import os
 
-data_dir = "/home/es2134/5-base-analysis/methylation/run1/methylation"
-out_dir  = "/home/es2134/5-base-analysis/methylation/run1/methylation_autosomes"
+data_dir = "path/to/cg_only/reformatted/files"
+out_dir  = "/path/to/output"
 
 os.makedirs(out_dir, exist_ok=True)
 
